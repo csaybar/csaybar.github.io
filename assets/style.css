@@ -6,11 +6,12 @@ body {
   color: #1a1a1a;
   background: #fff;
 }
+body { --accent: #492ae8; }
 @media (prefers-color-scheme: dark) {
-  body { color: #e6e6e6; background: #111; }
+  body { color: #e6e6e6; background: #111; --accent: #9d8cff; }
 }
-a { color: inherit; text-decoration-color: #ff6b35; text-underline-offset: 3px; }
-a:hover { color: #ff6b35; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
 h1 { font-size: 28px; margin: 0 0 8px; }
 .flag { width: 24px; height: 16px; border-radius: 2px; vertical-align: 2px; margin-left: 4px; }
 h2 { font-size: 16px; margin: 48px 0 12px; }
@@ -20,7 +21,7 @@ h2 { font-size: 16px; margin: 48px 0 12px; }
 .icons a { display: flex; filter: grayscale(1); opacity: .55; transition: filter .2s, opacity .2s; }
 .icons a:hover { filter: none; opacity: 1; color: inherit; }
 .icons svg { width: 22px; height: 22px; }
-.icons img { height: 24px; width: auto; display: block; }
+.icons img { height: 22px; width: 22px; display: block; border-radius: 6px; }
 .intro { margin: 16px 0 0; }
 .aside { margin: 14px 0 0; color: #888; font-style: italic; }
 .date { color: #888; font-variant-numeric: tabular-nums; }
