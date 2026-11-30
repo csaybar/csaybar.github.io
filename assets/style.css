@@ -16,6 +16,13 @@ h1 { font-size: 28px; margin: 0 0 8px; }
 .flag { width: 24px; height: 16px; border-radius: 2px; vertical-align: 2px; margin-left: 4px; }
 h2 { font-size: 16px; margin: 48px 0 12px; }
 .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.avatar-btn { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; transition: transform .2s; }
+.avatar-btn:hover { transform: rotate(-6deg) scale(1.05); }
+dialog { padding: 0; border: 0; background: none; max-height: 92vh; cursor: zoom-out; }
+dialog::backdrop { background: rgba(0,0,0,.85); }
+dialog img { display: block; max-height: 92vh; width: auto; max-width: 92vw; }
+dialog[open] { animation: pop .25s ease-out; }
+@keyframes pop { from { opacity: 0; transform: scale(.96); } }
 .avatar { width: 72px; height: 72px; border-radius: 50%; display: block; }
 .icons { display: flex; gap: 18px; }
 .icons a { display: flex; filter: grayscale(1); opacity: .55; transition: filter .2s, opacity .2s; }
