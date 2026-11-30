@@ -4,4 +4,11 @@ layout: default
 <p><a href="/">&larr; Cesar Aybar</a></p>
 <h1>{{ page.title }}</h1>
 <p class="date">{{ page.date | date: "%d %b %Y" }}</p>
+<article class="post">
 {{ content }}
+<script src="/assets/viz-tooltip.js?v={{ site.time | date: "%s" }}" defer></script>
+</article>
+<section class="comments">
+<h2>Comments</h2>
+<script src="https://utteranc.es/client.js" repo="csaybar/csaybar.github.io" issue-term="pathname" label="comments" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+</section>
