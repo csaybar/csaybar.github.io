@@ -16,8 +16,8 @@ h2 { font-size: 16px; margin: 48px 0 12px; }
 .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
 .avatar { width: 72px; height: 72px; border-radius: 50%; display: block; }
 .icons { display: flex; gap: 18px; }
-.icons a { display: flex; color: #888; }
-.icons a:hover { color: #ff6b35; }
+.icons a { display: flex; filter: grayscale(1); opacity: .55; transition: filter .2s, opacity .2s; }
+.icons a:hover { filter: none; opacity: 1; color: inherit; }
 .icons svg { width: 22px; height: 22px; }
 .date { color: #888; font-variant-numeric: tabular-nums; }
 .posts { list-style: none; padding: 0; }
