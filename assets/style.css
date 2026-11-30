@@ -19,6 +19,7 @@ h2 { font-size: 16px; margin: 48px 0 12px; }
 .icons a { display: flex; filter: grayscale(1); opacity: .55; transition: filter .2s, opacity .2s; }
 .icons a:hover { filter: none; opacity: 1; color: inherit; }
 .icons svg { width: 22px; height: 22px; }
+.intro { line-height: 1.35; margin: 0; }
 .date { color: #888; font-variant-numeric: tabular-nums; }
 .posts { list-style: none; padding: 0; }
 .posts li { margin: 6px 0; }
