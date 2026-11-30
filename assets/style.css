@@ -20,7 +20,7 @@ h2 { font-size: 16px; margin: 48px 0 12px; }
 .icons a:hover { filter: none; opacity: 1; color: inherit; }
 .icons svg { width: 22px; height: 22px; }
 .intro { margin: 16px 0 0; }
-.aside { margin: 14px 0 0; color: #888; }
+.aside { margin: 14px 0 0; color: #888; font-style: italic; }
 .date { color: #888; font-variant-numeric: tabular-nums; }
 .posts { list-style: none; padding: 0; }
 .posts li { margin: 6px 0; }
