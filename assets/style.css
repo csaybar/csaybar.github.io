@@ -1,0 +1,23 @@
+body {
+  max-width: 640px;
+  margin: 64px auto;
+  padding: 0 20px;
+  font: 17px/1.65 system-ui, -apple-system, sans-serif;
+  color: #1a1a1a;
+  background: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  body { color: #e6e6e6; background: #111; }
+}
+a { color: inherit; text-decoration-color: #ff6b35; text-underline-offset: 3px; }
+a:hover { color: #ff6b35; }
+h1 { font-size: 28px; margin: 0 0 8px; }
+h2 { font-size: 16px; margin: 48px 0 12px; }
+.links a { margin-right: 16px; }
+.date { color: #888; font-variant-numeric: tabular-nums; }
+.posts { list-style: none; padding: 0; }
+.posts li { margin: 6px 0; }
+.posts .date { margin-right: 12px; }
+pre, code { font-size: 14px; }
+pre { overflow-x: auto; padding: 12px; background: rgba(127,127,127,.1); }
+img { max-width: 100%; }

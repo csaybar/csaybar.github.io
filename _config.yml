@@ -1,0 +1,8 @@
+title: Cesar Aybar
+url: https://csaybar.github.io
+permalink: /:year/:title/
+markdown: kramdown
+exclude: [README.md, resume.pdf]
+defaults:
+  - scope: { type: posts }
+    values: { layout: post }
