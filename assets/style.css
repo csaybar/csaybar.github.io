@@ -12,6 +12,7 @@ body {
 a { color: inherit; text-decoration-color: #ff6b35; text-underline-offset: 3px; }
 a:hover { color: #ff6b35; }
 h1 { font-size: 28px; margin: 0 0 8px; }
+.flag { width: 24px; height: 16px; border-radius: 2px; vertical-align: 2px; margin-left: 4px; }
 h2 { font-size: 16px; margin: 48px 0 12px; }
 .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
 .avatar { width: 72px; height: 72px; border-radius: 50%; display: block; }
