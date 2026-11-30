@@ -13,7 +13,12 @@ a { color: inherit; text-decoration-color: #ff6b35; text-underline-offset: 3px; 
 a:hover { color: #ff6b35; }
 h1 { font-size: 28px; margin: 0 0 8px; }
 h2 { font-size: 16px; margin: 48px 0 12px; }
-.links a { margin-right: 16px; }
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; display: block; }
+.icons { display: flex; gap: 18px; }
+.icons a { display: flex; color: #888; }
+.icons a:hover { color: #ff6b35; }
+.icons svg { width: 22px; height: 22px; }
 .date { color: #888; font-variant-numeric: tabular-nums; }
 .posts { list-style: none; padding: 0; }
 .posts li { margin: 6px 0; }
