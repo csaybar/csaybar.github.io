@@ -156,7 +156,7 @@ The rio-tiler post compares two files, and almost every difference it measures c
 <cite><a href="https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/#requests-and-bytes">Requests and bytes</a> in the rio-tiler post</cite>
 </blockquote>
 
-That is true, but it is not about Zarr. A reader always downloads whole blocks, and the two files were cut into blocks of very different sizes, 1024×1024 pixels at full resolution and 512×512 in the overviews of the COG, against 244×244 and 183×183 in the EOPF GeoZarr. The post asks for web-map tiles of 256×256 pixels ([`tilesize=256`](https://github.com/cogeotiff/rio-tiler/blob/main/docs/scripts/cog_vs_geozarr/measure.py) in its script), the usual size in the Web Mercator grid. At zoom 14 it covers about 1.8 km at this latitude and shows the band close to full resolution, so it needs only a corner of a 1024 block, about 3% by the post's own count, and the reader still downloads all of it. That explains much of the gap for that tile, where the COG reads 1.6 MB and the EOPF GeoZarr 0.83 MB. Write the same COG with 256×256 blocks and the post's own tracing code reports 0.22 MB, about a quarter of what the EOPF GeoZarr reads.
+That is true, but it is not about Zarr. A reader downloads whole blocks, and the COG in that post uses much bigger blocks than the EOPF GeoZarr, 1024×1024 pixels against 244×244 at full resolution. A z14 web-map tile needs only a small corner of one COG block, yet the reader downloads the whole block. Rewrite the same COG with 256×256 blocks and the post's own tracing code reports 0.22 MB for that tile, about a quarter of what the EOPF GeoZarr reads.
 
 <span class="hl">The times are mostly the network.</span>
 
@@ -165,7 +165,7 @@ That is true, but it is not about Zarr. A reader always downloads whole blocks, 
 <cite><a href="https://cogeotiff.github.io/rio-tiler/latest/blog/2026/11/19/anatomy-of-a-tile-request-cog-vs-geozarr/#time">Time</a> in the rio-tiler post</cite>
 </blockquote>
 
-Look at how it got there. Each tile was timed 10 times from a laptop, over the public internet, against a bucket in `us-east-1`, with a fresh process every run. At z12, just opening the data takes 556 ms for the COG and 796 ms for the EOPF GeoZarr, out of totals of 1.41 and 1.21 s. Every run starts from nothing, opens a new connection and downloads the 32 KB header or the 215 KB `zarr.json` again. A tile server can keep those in memory and spread that cost over many tiles. The rest is the whole `tile()` call, reading, decoding and reprojecting. At z12 both readers use a 20 m level (the COG byte count matches its ×2 overview, so the table's "full resolution" label seems a mistake). The COG downloads nearly twice as much data, largely because its blocks at that level, 512×512, are much larger than the EOPF GeoZarr's 183×183 chunks. Those tables measure a cold read from a laptop, not how fast a web map would feel with TIFF or Zarr.
+The timings come from a laptop, over the public internet, with a fresh process and an empty cache on every run. So every tile pays again to connect and to download the metadata, about 0.6 s for the COG and 0.8 s for the EOPF GeoZarr, a large part of each total. A tile server can pay that once and keep it in memory. In what is left, block size matters again, and at z12 the COG reads blocks of 512×512 pixels while the EOPF GeoZarr reads chunks of 183×183. Those numbers measure a cold read from a laptop, not how fast a web map would feel with TIFF or Zarr.
 
 None of this makes COG or Zarr the better container. **It makes the post a comparison of two production choices**, which is exactly what section 2 says.
 
@@ -367,7 +367,7 @@ In these scenarios, keeping the data and sending it out cost millions a year, an
 
 ## 7. Conclusions
 
-This post only looked at EOPF GeoZarr where it is supposed to shine, serving tiles to a web map, the game the rio-tiler post chose. Even there, nothing shows that it wins because it is Zarr.
+The rio-tiler post compared COG and GeoZarr for serving web-map tiles. Read closely, its numbers say more about how each file was made than about either format. And the rest of the case for moving Sentinel-2 to EOPF GeoZarr is not stronger.
 
 - <span class="hl">It is bigger.</span> Size comes from the encoding, and with the one EOPF picked the 12 bands at full resolution take 23% more than ESA's own JPEG 2000, about 2 M€ a year in storage in the scenario of section 6.
 - <span class="hl">It is not shown to be faster.</span> Nothing here or in the rio-tiler post shows a speed advantage that comes from the container. Speed comes from the encoding, the layout and what the reader caches (sections 2, 4 and 5).
@@ -380,3 +380,7 @@ None of this makes Zarr a bad format. It means the case for moving Sentinel-2 to
 ## Reproduce
 
 TODO
+
+## Updates
+
+*1 December 2026.* Section 3 is shorter. No result changed.

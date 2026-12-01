@@ -113,7 +113,7 @@
   font-weight: bold;
 }
 
-@media (prefers-color-scheme: dark) {
+@media all {
   .highlight, .highlight .w {
     color: #c9d1d9;
   }
